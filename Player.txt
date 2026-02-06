@@ -1,0 +1,8 @@
+Player (CharacterBody2D)
+|_AnimatedSprite2D
+|_CollisionShape2D
+|_Camera2D
+|_AttackHitbox (Area2D)
+    |_CollisionShape2D
+
+Player > Collision > Layer(1), Mask(2)

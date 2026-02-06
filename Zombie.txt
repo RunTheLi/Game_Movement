@@ -1,0 +1,7 @@
+Zombie(CharacterBody2D)
+|_CollisionShape2D
+|_AnimatedSprite2D
+|_HPBAR(Node2D)
+    |_ProgressBar
+|_ RayCast2D
+

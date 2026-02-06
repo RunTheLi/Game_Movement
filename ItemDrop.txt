@@ -1,0 +1,5 @@
+ItemDrop(Area2D)
+|_ Sprite2D
+|_ CollisionShape2D
+
+ItemDrop > Collision > Layer(2),  Mask(1)

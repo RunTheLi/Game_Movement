@@ -1,0 +1,120 @@
+##### summary in thai #####
+
+✅ สิ่งที่ทำเสร็จแล้ว
+1️⃣ Player System
+
+Player เคลื่อนที่ได้ 4 ทิศ (ขึ้น / ลง / ซ้าย / ขวา)
+ระบบโจมตี (Attack)
+ใช้ AnimatedSprite2D
+มี AttackHitbox (Area2D)
+ปรับตำแหน่ง hitbox ตามทิศทางที่หัน
+ระบบ HP Player
+Player สามารถ:
+โจมตี Zombie
+รับดาเมจจาก Zombie
+ตายได้ (หยุดการควบคุม)
+
+2️⃣ Zombie (Monster) System
+
+Zombie เป็น CharacterBody2D
+มีระบบ:
+HP
+Knockback เมื่อโดนตี
+Attack cooldown
+Attack range
+Detection radius
+Zombie สามารถ:
+ไล่ Player เมื่อเข้าใกล้
+โจมตี Player
+เดินสุ่มเมื่อไม่เห็น Player
+แก้ปัญหา Zombie:
+
+❌ โดนตีแล้วหยุดนิ่ง → ✅ แก้ด้วย current_direction
+
+❌ ค้างเมื่อชนกำแพง → ✅ เพิ่ม logic หลบสิ่งกีดขวาง
+
+3️⃣ Zombie AI (Movement Logic)
+
+AI ทำงานด้วย:
+get_ai_direction() → ตัดสินใจเดิน
+ไล่ Player ถ้าอยู่ใน detection_radius
+เดินสุ่มถ้าไม่เจอ Player
+
+ปรับปรุง:
+Zombie ไม่หยุดนิ่งหลังโดนโจมตี
+Zombie ไม่ค้างติดกำแพง
+มี RayCast2D สำหรับหลบสิ่งกีดขวาง (ก่อนเปลี่ยนไป NavigationAgent2D)
+
+4️⃣ Zombie Attack System
+
+Zombie โจมตี Player เมื่อ:
+อยู่ใน attack_range
+attack_cooldown หมด
+
+มี:
+Animation แยกตามทิศ
+Lock movement ระหว่างโจมตี (is_attacking)
+
+ใช้ signal:
+animation_finished
+
+5️⃣ Death Animation (ก่อนหาย)
+
+Zombie:
+เล่น death animation ก่อนถูกลบออก
+รองรับหลายทิศ (death_up/down/left/right)
+
+แก้ปัญหา Godot 4:
+❌ has_animation() ใช้ไม่ได้
+✅ ใช้ animated_sprite.sprite_frames.has_animation()
+
+6️⃣ Zombie Spawner
+
+ZombieSpawner.gd
+Spawn Zombie แบบสุ่มรอบจุดศูนย์กลาง
+จำกัดจำนวน Zombie พร้อมกัน
+ใช้ Timer
+Spawn radius แบบวงกลม
+
+7️⃣ Item Drop System
+
+เมื่อ Zombie ตาย:
+Drop item (PackedScene)
+
+Item:
+เป็น Area2D
+มี CollisionShape2D
+ตรวจจับ Player ด้วย body_entered
+
+แก้ปัญหา:
+❌ เก็บของไม่ได้ → ลืม group
+❌ เห็นเป็นสี่เหลี่ยม → ยังไม่ใส่ Texture
+
+เพิ่ม:
+Item ลอยขึ้นเล็กน้อยตอนดรอป
+Item ดูดเข้าหา Player (magnet effect)
+
+8️⃣ ระบบ Group & Collision
+
+ใช้ Group:
+"Player"
+"Zombie"
+
+ตั้งค่า:
+Collision Layer / Mask ให้ชน:
+Player
+Zombie
+TileMap / Wall
+เข้าใจระบบ TileMap Collision ใน Godot 4
+
+🧠 สิ่งที่ได้เรียนรู้ระหว่างทำ
+
+โครงสร้าง Godot 4 (AnimatedSprite2D, SpriteFrames)
+การใช้ Signal อย่างถูกต้อง
+การจัดการ State (is_attacking, is_dead)
+Debug Error จาก Engine โดยตรง
+แยก logic เป็น:
+Movement
+AI
+Combat
+Animation

@@ -1,0 +1,7 @@
+Main(Node2D)
+|_TileMap
+|_Player (CharacterBody2D)
+|_Zombie (CharacterBody2D)
+|_ZombieSpawner (NodeD)
+
+Main > Visibility > Light Mask(1), Visibility Layer(1)
